@@ -77,7 +77,7 @@ The project aims to provide an fun, engaging, and interactive entertainment expe
 
 The intended users are players interested in medieval fantasy, RPGs, exploration, and narrative-driven experiences or just anyone who enjoys interactive storytelling and strategic decision-making.
 
-<img width="419" height="366" alt="image" src="https://github.com/user-attachments/assets/65c9a3ed-ea1c-4d10-962d-2bb97370a3b1" />
+<img width="419" height="366" alt="image" src="https://github.com/Le-Roy-de-Artemigna/B2030-9---K-CS3-Project/blob/main/CCCUMLDiagram2.png" />
 
 
 ## Goals:
