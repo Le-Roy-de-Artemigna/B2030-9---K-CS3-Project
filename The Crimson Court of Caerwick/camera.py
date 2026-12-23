@@ -1,6 +1,6 @@
 import pygame
+from player 
+x = player.x - 480
+y = player.y - 270
+cam = pygame.Rect(x,y,960,540) (position,size)
 
-cam = pygame.Rect(0,0,0,0)
-#i need to create a screen for the camera somehow
-
-screen = pygame.display.set_mode(
