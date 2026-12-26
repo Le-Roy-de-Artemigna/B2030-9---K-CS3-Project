@@ -52,8 +52,22 @@ class QuestGiver(NPC):
         self.questdone = False
         for quest in quests:
             self.quest.append(quest)
+
+     def message(self,text,screen):
+        textbox = pygame.Rect(200,600,200,200)
+        yesbox = pygame.Rect(300,650,50,25)
+        nobox = pygame.Rect (300,550,50,25)
+        text = font.render(text,True,(255,255,255))
+        pygame.draw.rect(screen,(0,0,0),textbox)
+        pygame.draw.rect(screen,(0,255,0),yesbox)
+        pygame.draw.rect(screen,(255,0,0),nobox)
+        screen.blit(text,(200,0))
                          
-    def doquest(self):
+    def interact(self,player,text):
+        if player.colliderect(self):
+            player.collision()
+            self.message(text)
+            
         pass
 
     def name(self):
