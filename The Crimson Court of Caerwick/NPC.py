@@ -23,11 +23,16 @@ class NPC(Sprite):
 class City_Folk(NPC):
     def __init__(self,x,y,image):
         super().__init__(x,y,image)
+        self.talking = False
 
     def interact(self,player: Player,text):
         if player.colliderect(self):
             player.collision()
+            self.talking = True
+        if self.talking == True:
             self.message(text)
+            if is_button_pressed(screen):
+                self.talking=False
         
 class Enemies(NPC):
     def __init__(self,hp,dp,weapon,x,y):
@@ -50,26 +55,35 @@ class QuestGiver(NPC):
         super().__init__(x,y,image)
         self.quest = []
         self.questdone = False
+        self.talking = False
+        self.yesbox = pygame.Rect(300,650,50,25)
+        self.nobox = pygame.Rect(300,550,50,25)
         for quest in quests:
             self.quest.append(quest)
 
      def message(self,text,screen):
         textbox = pygame.Rect(200,600,200,200)
-        yesbox = pygame.Rect(300,650,50,25)
-        nobox = pygame.Rect (300,550,50,25)
         text = font.render(text,True,(255,255,255))
         pygame.draw.rect(screen,(0,0,0),textbox)
-        pygame.draw.rect(screen,(0,255,0),yesbox)
-        pygame.draw.rect(screen,(255,0,0),nobox)
+        pygame.draw.rect(screen,(0,255,0),self.yesbox)
+        pygame.draw.rect(screen,(255,0,0),self.nobox)
         screen.blit(text,(200,0))
                          
-    def interact(self,player,text):
+    def interact(self,player,text,screen):
         if player.colliderect(self):
             player.collision()
-            self.message(text)
-            
-        pass
+            self.talking = True
+        if self.talking = True:
+            self.message(text,screen)
+            if is_button_pressed(self.yesbox) and len(self.quest)!=0:
+                givequest(player,self.quest[0])
+                self.talking = False:
+            elif is_button_pressed(self.yesbox):
+                self.talking = False
 
-    def name(self):
-        pass
+    def givequest(self,player,quest):
+        #player also has quests attribute probably
+        player.quest.append(quest)
+        self.quest.pop(0)
+        
     
