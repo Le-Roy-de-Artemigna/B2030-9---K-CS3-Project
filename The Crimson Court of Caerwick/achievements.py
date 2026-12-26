@@ -1,10 +1,11 @@
 import pygame
 
 class Achievement:
-  def __init__(self,title,condition,symbol):
+  def __init__(self, title, condition, symbol):
     self.title = title
     self.condition = condition
     self.symbol = pygame.image.load(symbol)
+
 #25 Achievements
 #A Lannister Always Pays His Debts – Gain 2000 gold 
 #And Now My Watch Begins – Join the City Watch
@@ -31,4 +32,3 @@ class Achievement:
 #Traitor’s Death – Kill Ser Richard Catesby
 #The North Remembers – Recruit two soldiers to your faction 
 #Winter – Pet a dog 
-

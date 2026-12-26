@@ -14,11 +14,14 @@ class Player(Sprite):
     def update(self):
         if is_key_pressed(pygame.K_w):
             self.y -= self.movement_speed
+
         if is_key_pressed(pygame.K_a):
             self.x -= self.movement_speed
             self.left = True
+
         if is_key_pressed(pygame.K_s):
             self.y += self.movement_speed
+
         if is_key_pressed(pygame.K_d):
             self.x += self.movement_speed
             self.left = False
@@ -31,9 +34,12 @@ class Player(Sprite):
     def collision(self):
         if is_key_pressed(pygame.K_w):
             self.y += 5
+
         if is_key_pressed(pygame.K_a):
             self.x += 5
+
         if is_key_pressed(pygame.K_s):
             self.y -= 5
+            
         if is_key_pressed(pygame.K_d):
             self.x -= 5

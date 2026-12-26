@@ -8,9 +8,11 @@ class Sprite:
     def __init__(self, image, x, y):
         if image in loaded_sprites:
             self.image = loaded_sprites[image]
+
         else:
             self.image = image
             loaded_sprites[image] = self.image
+            
         self.x = x
         self.y = y
         sprites.append(self)
