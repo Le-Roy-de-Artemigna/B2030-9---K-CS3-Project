@@ -12,19 +12,17 @@ class NPC(Sprite):
     def draw(self,screen):
         screen.blit(self.image, (self.x-camera.x,self.y-camera.y))
 
-    def interact(self):
-        pass
-
-
-class City_Folk(NPC):
-    def __init__(self,x,y,image):
-        super().__init__(x,y,image)
-
     def message(self,text,screen):
         textbox = pygame.Rect(200,600,200,200)
         text = font.render(text,True,(255,255,255))
         pygame.draw.rect(screen,(0,0,0),textbox)
         textbox.blit(text,(0,0))
+
+
+
+class City_Folk(NPC):
+    def __init__(self,x,y,image):
+        super().__init__(x,y,image)
 
     def interact(self,player: Player,text):
         if player.colliderect(self):
@@ -33,21 +31,29 @@ class City_Folk(NPC):
         
 class Enemies(NPC):
     def __init__(self,hp,dp,weapon,x,y):
-        super().__init__(x,y)
+        super().__init__(x,y,image)
         self.hp = hp
         self.dp = dp
         self.weapon = weapon 
+        self.drop = False
+        if hp = 0:
+            self.drop = True
         
-    def interact(self):
-        pass
-    def drop(self):
-        pass
-        
+    def interact(self,player: Player):
+        if player.colliderect(self):
+            player.collision()
+            self.attack(player)
+    
+
 class QuestGiver(NPC):
-    def __init__(self,quest,questdone,x,y):
-        super().__init__(quest,questdone,x,y)
+    def __init__(self,*quests,questdone,x,y,image):
+        super().__init__(x,y,image)
+        self.quest = []
+        self.questdone = False
+        for quest in quests:
+            self.quest.append(quest)
                          
-    def name(self):
+    def doquest(self):
         pass
 
     def name(self):
