@@ -48,7 +48,15 @@ class Enemies(NPC):
         if player.colliderect(self):
             player.collision()
             self.attack(player)
-    
+
+class Quest:
+    def __init__(self,giver,title,condition,progress):
+        #how in the WORLD do i make a VARIABLE condition, something called lambda !!!
+        #remember this
+        self.giver = givre
+        self.title = title
+        self.condition = condition
+        self.progress = progress
 
 class QuestGiver(NPC):
     def __init__(self,*quests,questdone,x,y,image):
