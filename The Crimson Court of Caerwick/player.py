@@ -4,10 +4,11 @@ from sprite import Sprite
 from input import is_key_pressed
 
 class Player(Sprite):
-    def __init__(self, image, x, y):
+    def __init__(self, image, x, y, armor):
         super().__init__(image, x, y)
         self.original_image = image
-        self.movement_speed = 5
+        self.movement_speed = 5*armor.debuff
+        self.armor = armor #armor class that inherits from item class but has its own attribute called debuff
         self.left = True
 
     def update(self):
