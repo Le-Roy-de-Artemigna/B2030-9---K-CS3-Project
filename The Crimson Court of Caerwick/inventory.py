@@ -14,7 +14,8 @@ class Inventory:
             for item in self.itemlist
                 itemimage = pygame.transform.scale_by(item.image,(5,5))
                 screen.blit(itemimage,(self.itemlist.index(item)*76+100,40))
-            if keys[pygame.MOUSEPRESSDOWN]:
+            if is_button_pressed(self.itemlist):
+                #do item action
                 
              
                 
