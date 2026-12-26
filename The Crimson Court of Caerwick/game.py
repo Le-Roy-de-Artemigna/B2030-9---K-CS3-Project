@@ -16,7 +16,7 @@ screen = createscreen(960,540,"The Crimson Court of Caerwick")
 #Player object and sprite
 player_img = pygame.image.load("graphics/Test.png").convert_alpha()
 player_img = pygame.transform.scale_by(player_img, (4, 4))
-player = Player(player_img, 480, 270)
+player = Player(player_img, 480, 270, "PLACEHOLDER ARMOR")
 
 #Map
 tile_types = [Tile("stone","graphics/tiles/test stone.png",False,False),
