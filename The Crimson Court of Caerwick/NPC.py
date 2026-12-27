@@ -1,7 +1,7 @@
 import pygame
 import input
 from player import Player, collision
-from game import font
+from main import font
 from sprite import Sprite
 from camera import camera
 

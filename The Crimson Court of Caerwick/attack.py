@@ -1,5 +1,5 @@
 import pygame
-from game import font
+from main import font
 from map import Tile, Map
 
 class Attack_Area:
@@ -36,6 +36,7 @@ class Attack_Area:
                 
         for ally in self.allies:
             if ally == 2:
+                pass
 
 #ok i need to sleep i can work on this tomorrow
 
