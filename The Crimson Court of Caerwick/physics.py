@@ -1,12 +1,9 @@
-def collision(self):
+def collision(player):
     if is_key_pressed(pygame.K_w):
-      self.y += 5
-
+      player.y += player.movement_speed
     if is_key_pressed(pygame.K_a):
-      self.x += 5
-
+      player.x += player.movement_speed
     if is_key_pressed(pygame.K_s):
-      self.y -= 5
-            
+      player.y -= player.movement_speed
     if is_key_pressed(pygame.K_d):
-      self.x -= 5
+      player.x -= player.movement_speed
