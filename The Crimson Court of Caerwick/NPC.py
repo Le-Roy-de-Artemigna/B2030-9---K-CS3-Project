@@ -7,7 +7,7 @@ from sprite import Sprite
 from camera import camera
 
 class NPC(Sprite):
-    def __init__(self, x, y, image,active_objects):
+    def __init__(self, x, y, image):
         active_objects.append(self)
         super().__init__(x, y, image)
 
