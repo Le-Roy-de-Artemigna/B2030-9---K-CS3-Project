@@ -1,12 +1,14 @@
 import pygame
 import input
+from entity import active_objects
 from player import Player, collision
 from main import font
 from sprite import Sprite
 from camera import camera
 
 class NPC(Sprite):
-    def __init__(self, x, y, image):
+    def __init__(self, x, y, image,active_objects):
+        active_objects.append(self)
         super().__init__(x, y, image)
 
     def draw(self,screen):
