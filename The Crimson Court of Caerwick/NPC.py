@@ -6,12 +6,13 @@ from main import font
 from sprite import Sprite
 from camera import camera
 
-class NPC(Sprite):
-    def __init__(self, x, y, image):
+class NPC:
+    def __init__(self):
         active_objects.append(self)
-        super().__init__(x, y, image)
+        
 
     def draw(self,screen):
+        image = self.entity.get(Sprite)
         screen.blit(self.image, (self.x-camera.x, self.y-camera.y))
 
     def message(self, text, screen):
