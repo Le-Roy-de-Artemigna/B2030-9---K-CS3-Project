@@ -12,8 +12,8 @@ class NPC:
         
 
     def draw(self,screen):
-        image = self.entity.get(Sprite)
-        screen.blit(self.image, (self.x-camera.x, self.y-camera.y))
+        sprite = self.entity.get(Sprite)
+        screen.blit(sprite.image, (self.entity.x-camera.x, self.entity-camera.y))
 
     def message(self, text, screen):
         textbox = pygame.Rect(200, 600, 200, 200)
@@ -22,8 +22,7 @@ class NPC:
         textbox.blit(text, (0, 0))
 
 class City_Folk(NPC):
-    def __init__(self, x, y, image):
-        super().__init__(x, y, image)
+    def __init__(self):
         self.talking = False
 
     def interact(self, player: Player, text,screen):
@@ -37,8 +36,7 @@ class City_Folk(NPC):
                 self.talking = False
         
 class Enemies(NPC):
-    def __init__(self, health_points, damage_points, weapon, x, y,image):
-        super().__init__(x, y, image)
+    def __init__(self, health_points, damage_points, weapon):
         self.health_points = health_points
         self.damage_points = damage_points
         self.weapon = weapon 
@@ -62,8 +60,7 @@ class Quest:
         self.progress = progress
 
 class Quest_Giver(NPC):
-    def __init__(self, *quests, quest_done, x, y, image):
-        super().__init__(x, y, image)
+    def __init__(self, *quests, quest_done):
         self.quest = []
         self.quest_done = False
         self.talking = False
