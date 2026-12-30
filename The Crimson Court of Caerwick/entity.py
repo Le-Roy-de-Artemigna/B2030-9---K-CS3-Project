@@ -42,12 +42,9 @@ class Entity:
 entity_stuff =[
     lambda lambda lambda
 ]
-def create_entity(id,x,y,*data=None):
-    entity=entity_stuff[id]
+def create_entity(id,x,y,*data):
+    entityused=entity_stuff[id]
     items=[]
-    for item in data:
-        items.append[item]
-    items = tuple(items)
-    entityclass=Entity(data,x,y)
+    entityclass= entityused(x,y,*data)
     return entityclass
     
