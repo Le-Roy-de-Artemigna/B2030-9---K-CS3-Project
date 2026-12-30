@@ -24,3 +24,18 @@ def create_entity(id, x, y, data = None):
     entity.x = x * 64
     entity.y = y * 64
     return entity
+    
+def create_item(id, x, y, player, data = None):
+    factory = entity_factories[id]
+    item = factory(data)
+    item.x = x
+    item.y = y
+    sprite = item.entity.get(Sprite)
+    playersprite = player.entity.get(Sprite)
+    sprites.remove(oldsprite)
+    if entity.has(Weapon):
+        sprites.insert(max(0,sprites.index(playersprite)-1),oldsprite)
+    else:
+        sprites.insert(sprites.index(playersprite)+1,oldsprite)
+    return entity
+
