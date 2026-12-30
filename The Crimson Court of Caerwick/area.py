@@ -1,1 +1,24 @@
+import pygame
 
+class Area:
+  def __init__(self,file,tile_types,tile_size):
+    self.tile_types = tile_size
+    self.tile_size = tile_types
+    file = open(map_file, "r")
+    filedata = file.read().split("-")
+    file.close()
+    
+    map_data=filedata[0]
+    entity_data=filedata[1]
+
+    self.map = Map(mapdata
+    self.entities=[]
+    entities = entity_data.split("\n")
+    for entity in entities:
+      attributes = entity.split(",")
+      id = attributes[0]
+      x = attributes[1]
+      y = attributes[2]
+      
+
+    
