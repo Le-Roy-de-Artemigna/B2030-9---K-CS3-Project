@@ -12,17 +12,13 @@ class Tile:
         self.is_solid = is_solid
 
 class Map:
-    def __init__(self, map_file, tile_kinds, tile_size):
+    def __init__(self, mapdata, tile_kinds, tile_size):
         global map
         self.tile_kinds = tile_kinds
         map = self
 
-        file = open(map_file, "r")
-        data = file.read()
-        file.close()
-
         self.tiles = []
-        for line in data.split('\n'):
+        for line in mapdata.split('\n'):
             row = []
             for tile_number in line:
                 row.append(int(tile_number))
