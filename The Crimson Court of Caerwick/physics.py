@@ -1,10 +1,34 @@
 from pygame import Rect
 
 bodies = []
+triggers= []
 
-class Body:
+class Object:
   def __init__(self, x = 0, y = 0, width = 32, height = 32):
     self.hitbox = Rect(x, y, width, height)
+  def is_colliding_with(self, other):
+    x = self.entity.x + self.hitbox.x
+    y =  self.entity.y + self.hitbox.y
+    other_x = other.entity.x + other.hitbox.x
+    other_y = other.entity.y + other.hitbox.y
+
+    if x < other_x + other.hitbox.width and \
+      x + self.hitbox.width > other_x and \
+      y < other_y + other.hitbox.height and \
+      y + self.hitbox.height > other_y:
+      return True
+
+class Trigger(Object):
+   def __init__(self, x = 0, y = 0, width = 32, height = 32, colliding):
+    super().__init__(x, y, width, height)
+    triggerd.append(self)
+    self.colliding = colliding
+  
+
+
+class Body(Object):
+  def __init__(self, x = 0, y = 0, width = 32, height = 32):
+    super().__init__(x, y, width, height)
     bodies.append(self)
 
   def is_position_valid(self):
@@ -19,18 +43,6 @@ class Body:
       if body != self and body.is_colliding_with(self):
         return False
     return True
-
-  def is_colliding_with(self, other):
-    x = self.entity.x + self.hitbox.x
-    y =  self.entity.y + self.hitbox.y
-    other_x = other.entity.x + other.hitbox.x
-    other_y = other.entity.y + other.hitbox.y
-
-    if x < other_x + other.hitbox.width and \
-      x + self.hitbox.width > other_x and \
-      y < other_y + other.hitbox.height and \
-      y + self.hitbox.height > other_y:
-      return True
 
     else:
       return False
