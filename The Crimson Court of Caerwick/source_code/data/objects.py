@@ -25,7 +25,7 @@ def create_entity(id, x, y, data = None):
     entity.y = y * 64
     return entity
 
-def create_entity(id, x, y, data = None):
+def create_item(id, x, y, data = None):
     factory = entity_factories[id]
     item=factory(data)
     item.x = x * 64
