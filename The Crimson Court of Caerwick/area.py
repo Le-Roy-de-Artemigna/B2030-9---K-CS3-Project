@@ -19,6 +19,10 @@ class Area:
       id = attributes[0]
       x = attributes[1]
       y = attributes[2]
+      for i in range(0,3):
+        attributes.pop(i)
+      self.entities.append(create_entity(id,x,y,attributes))
+    
       
 
     
