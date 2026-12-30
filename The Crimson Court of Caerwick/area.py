@@ -5,6 +5,16 @@ class Area:
     self.tile_types = tile_size
     self.tile_size = tile_types
 
+  def reset_everything(self):
+    from physics import triggers,bodies
+    from sprite import sprites
+    from entity import active_objects
+    triggers.clear()
+    bodies.clear()
+    sprites.clear()
+    active_objects.clear()
+    self.entities=[]
+
   def load_area(self,file)
     file = open(map_file, "r")
     filedata = file.read().split("-")
