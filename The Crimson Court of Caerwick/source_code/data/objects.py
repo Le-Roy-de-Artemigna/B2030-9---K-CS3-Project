@@ -7,8 +7,15 @@ entity_factories = [
     #0 - Makes a player
     lambda args: Entity(Player(), Sprite("Test.png"), Body(1, 16, 64, 64)),
 
-    #1 - Makes a Aberwyn Levy with Chainmail Armor and Crossbow
+
+    #1 - Makes an Aberwyn Levy with Chainmail Armor and Crossbow
     lambda args: Entity(Sprite("Aberwyn Levy with Chainmail Armor and Crossbow.png"), Body(1, 16, 64, 64))
+
+    #2 - Makes the Weapon for the player
+    lambda args: Entity(Weapon(), Sprite(weapon), Body(1, 16, 10, 10)),
+
+    #3 - Makes the Shield for the player
+    lambda args: Entity(Weapon(), Sprite(shield), Body(1, 16, 10, 10)),
 ]
 
 def create_entity(id, x, y, data = None):
