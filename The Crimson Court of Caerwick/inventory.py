@@ -17,8 +17,9 @@ class Inventory:
 
             for num, item in enumerate(self.item_list):
                 itemimage = pygame.transform.scale_by(item.image, (5, 5))
-                self.itemrects.append(itemimage.get_rect(num*76+100, 40, item))
-                screen.blit(itemimage, (num*76+100, 40))
+                itemrect = itemimage.get_rect(num*76+100, 410, item)
+                self.itemrects.append(itemrect)
+                screen.blit(itemimage, itemrect)
 
     def add_item(self, item):
         self.item_list.append(item)
@@ -28,7 +29,7 @@ class Inventory:
             if listitem == item:
                 self.item_list.discard(item)
 
-    def click(self, item):
+    def click(self):
         for rectangle,item in self.itemrects:
             if is_button_pressed(rectangle):
                 return item
