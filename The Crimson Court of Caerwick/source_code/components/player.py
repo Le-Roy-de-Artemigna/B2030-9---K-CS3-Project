@@ -5,12 +5,15 @@ from core.input import is_key_pressed
 from components.physics import Body
 from components.sprite import Sprite
 
-movement_speed = 5
+
 
 class Player:
     def __init__(self):
         active_objects.append(self)
         self.facing_left = True
+        self.armor = armor
+        self.weapon = weapon #weapons might have an attribute for handles
+        self.movement_speed = 5*armor.debuff
         
     def update(self):
         previous_x = self.entity.x
