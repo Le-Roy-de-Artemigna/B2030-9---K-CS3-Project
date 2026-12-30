@@ -37,4 +37,17 @@ class Entity:
                 return component
             
         return None
+
+
+entity_stuff =[
+    lambda lambda lambda
+]
+def create_entity(id,x,y,*data=None):
+    entity=entity_stuff[id]
+    items=[]
+    for item in data:
+        items.append[item]
+    items = tuple(items)
+    entityclass=Entity(data,x,y)
+    return entityclass
     
