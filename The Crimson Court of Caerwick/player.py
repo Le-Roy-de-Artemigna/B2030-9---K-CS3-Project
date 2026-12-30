@@ -3,7 +3,7 @@ from camera import camera
 from input import is_key_pressed
 from sprite import Sprite
 from entity import active_objects
-from physics import Body
+from physics import Body, triggers, Trigger
 
 movement_speed = 5
 
@@ -46,4 +46,8 @@ class Player:
             
         camera.x = self.entity.x - camera.width/2 + sprite.image.get_width()/2
         camera.y = self.entity.y - camera.height/2 + sprite.image.get_height()/2
+        for trigger in triggers:
+            if body.iscollidingwith(trigger):
+                t.on()
+                
         
