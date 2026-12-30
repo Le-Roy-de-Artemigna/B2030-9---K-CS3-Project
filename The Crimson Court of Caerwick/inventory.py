@@ -24,7 +24,9 @@ class Inventory:
         self.item_list.append(item)
 
     def remove_item(self, item):
-        self.item_list.discard(item)
+        for listitem in items:
+            if listitem == item:
+                self.item_list.discard(item)
 
     def click(self, item):
         for rectangle,item in self.itemrects:
