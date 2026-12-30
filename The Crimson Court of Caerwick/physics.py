@@ -1,4 +1,5 @@
 from pygame import Rect
+from area import Area
 
 bodies = []
 triggers= []
@@ -23,6 +24,13 @@ class Trigger(Object):
     super().__init__(x, y, width, height)
     triggerd.append(self)
     self.colliding = colliding
+     
+def teleport(area_file):
+  area.load_file(area_file)
+  
+class Teleporter(Trigger):
+  def __init__(self, x = 0, y = 0, width = 32, height = 32, area_file):
+    super().__init__(lambda: teleport(area_file),x, y, width, height)
   
 
 
