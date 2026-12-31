@@ -38,11 +38,11 @@
 #             if ally == 2:
 #                 pass
 
-# #ok i need to sleep i can work on this tomorrow
+
 
         
 # #---ENEMYSTATS------
-# #---ENEMYSPRITES----
-# #----BATTLEFIELD---- (map)
-# #---PLAYERSPRITE---- (image)
+# #------------------- player on right, enemy on left
+# #-------------------
+# #------- -----------
 # #----PLAYERSTATS---- (inventory,health,attackpoints)

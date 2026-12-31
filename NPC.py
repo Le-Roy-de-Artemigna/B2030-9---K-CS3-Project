@@ -6,14 +6,15 @@
 # from source_code.main import font
 # from sprite import Sprite
 # from camera import camera
+# from abc, import ABC, abstractmethod
 
 # class NPC:
 #     def __init__(self):
 #         active_objects.append(self)
 #         self.sprite = self.entity.get(Sprite), #NPC = Entity(NPC(),Sprite(img),x,y)
-        
-#     def draw(self,screen):
-#         screen.blit(self.entity.get(Sprite).image, (self.entity.x-camera.x, self.entity-camera.y))
+#      @abstractmethod
+#     def interact(self):
+#         pass
 
 #     def message(self, text, screen):
 #         textbox = pygame.Rect(200, 600, 200, 200)
@@ -21,12 +22,13 @@
 #         pygame.draw.rect(screen, (0, 0, 0), textbox)
 #         textbox.blit(text, (0, 0))
 
+
 # class City_Folk(NPC):
 #     def __init__(self):
 #         self.talking = False
 
 #     def interact(self, player: Player, text,screen):
-#         if player.colliderect(self):
+#         if player.is_colliding_with(self):
 #             player.collision()
 #             self.talking = True
 
@@ -46,14 +48,13 @@
 #             self.drop = True
         
 #     def interact(self, player: Player):
-#         if player.colliderect(self):
+#         if player.is_colliding_with(self):
 #             player.collision()
 #             self.attack(player)
 
 # class Quest:
 #     def __init__(self, giver, title, condition, progress):
 #         #how in the WORLD do i make a VARIABLE condition, something called lambda !!!
-#         #remember this
 #         self.giver = giver
 #         self.title = title
 #         self.condition = condition
@@ -79,7 +80,7 @@
 #         screen.blit(text, (200, 0))
                          
 #     def interact(self, player, text, screen):
-#         if player.colliderect(self):
+#         if player.is_colliding_with(self):
 #             player.collision()
 #             self.talking = True
 
